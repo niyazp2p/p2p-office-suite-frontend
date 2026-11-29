@@ -16,7 +16,7 @@ jobs:
           node-version: "22"
           cache: "npm"
 
-      - run: npm ci
+      - run: npm install
 
       - name: Build and Deploy to Cloudflare Workers
         run: npm run deploy
