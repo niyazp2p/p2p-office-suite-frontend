@@ -1,26 +1,88 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  /* Brand Identity Tokens: P2P Softwares */
+  --color-p2p-canvas: #FFFFFF;
+  --color-p2p-frost: #F8FAFC;
+  --color-p2p-slate: #E2E8F0;
+  --color-p2p-slate-light: #F1F5F9;
+
+  /* Midnight Navy Family */
+  --color-p2p-navy: #0B192C;
+  --color-p2p-navy-dark: #070F1D;
+  --color-p2p-navy-surface: #10233D;
+
+  /* High-Voltage Electric Cyan */
+  --color-p2p-electric: #00D2FF;
+  --color-p2p-electric-hover: #33DCFF;
+  --color-p2p-electric-glow: rgba(0, 210, 255, 0.4);
+
+  /* Deep Action Cobalt */
+  --color-p2p-cobalt: #0066FF;
+  --color-p2p-cobalt-hover: #0052CC;
+  --color-p2p-cobalt-glow: rgba(0, 102, 255, 0.25);
+
+  /* Typography Inks */
+  --color-p2p-ink-primary: #0F172A;
+  --color-p2p-ink-muted: #64748B;
+
+  /* Shadows & Glows */
+  --shadow-electric-glow: 0 0 20px -3px rgba(0, 210, 255, 0.35);
+  --shadow-cobalt-glow: 0 10px 25px -5px rgba(0, 102, 255, 0.25);
+  --shadow-dock-elevated: 0 20px 45px -15px rgba(11, 25, 44, 0.18);
+  --shadow-card-modern: 0 4px 20px -4px rgba(15, 23, 42, 0.05);
+
+  /* Font Families */
+  --font-sans: var(--font-sans), system-ui, sans-serif;
+  --font-display: var(--font-display), system-ui, sans-serif;
+  --font-mono: var(--font-mono), monospace;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* Base Document Styles (No Dark Mode) */
+html {
+  color-scheme: light;
+  background-color: #FFFFFF;
+  color: #0F172A;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  background-color: #FFFFFF;
+  color: #0F172A;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Glass & Visual Accents */
+.p2p-glass-top {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(14px) saturate(180%);
+  -webkit-backdrop-filter: blur(14px) saturate(180%);
+  border-bottom: 1px solid rgba(0, 210, 255, 0.18);
+}
+
+.p2p-dock-glass {
+  background: rgba(11, 25, 44, 0.94);
+  backdrop-filter: blur(18px) saturate(200%);
+  -webkit-backdrop-filter: blur(18px) saturate(200%);
+  border: 1px solid rgba(0, 210, 255, 0.3);
+}
+
+/* Scrollbar Design */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #00D2FF;
 }
