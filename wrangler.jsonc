@@ -8,6 +8,12 @@
     "directory": ".open-next/assets",
     "binding": "ASSETS"
   },
+  "services": [
+    {
+      "binding": "WORKER_SELF_REFERENCE",
+      "service": "p2p-office-suite-frontend"
+    }
+  ],
   "vars": {
     "NEXT_PUBLIC_API_BASE_URL": "https://p2p-office-suite.onrender.com/api/v1"
   },
